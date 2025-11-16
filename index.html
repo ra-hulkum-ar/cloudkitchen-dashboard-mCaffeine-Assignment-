@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Kitchen Operations Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1>☁️ Cloud Kitchen Operations Dashboard</h1>
+                <div class="date-badge">Week of Nov 11-17, 2025</div>
+        </div>
+        <nav class="page-tabs">
+            <button class="tab-btn active" data-page="page1">Executive Summary</button>
+            <button class="tab-btn" data-page="page2">Operations Insights</button>
+            <button class="tab-btn" data-page="page3">Financial Deep Dive</button>
+        </nav>
+    </header>
+
+    <!-- Page 1 - Executive Summary -->
+    <div class="page-content active" id="page1">
+        <!-- KPI Cards -->
+        <section class="kpi-section">
+            <div class="kpi-card kpi-green">
+                <div class="kpi-icon">🚚</div>
+                <div class="kpi-content">
+                    <div class="kpi-value">19</div>
+                    <div class="kpi-label">Total Delivery Partners</div>
+                    <div class="kpi-subtitle">Peak concurrent method</div>
+                </div>
+            </div>
+            <div class="kpi-card kpi-blue">
+                <div class="kpi-icon">₹</div>
+                <div class="kpi-content">
+                    <div class="kpi-value">₹841,812</div>
+                    <div class="kpi-label">Weekly Sales</div>
+                    <div class="kpi-subtitle">3,699 orders</div>
+                </div>
+            </div>
+            <div class="kpi-card kpi-green">
+                <div class="kpi-icon">📈</div>
+                <div class="kpi-content">
+                    <div class="kpi-value">₹83,780</div>
+                    <div class="kpi-label">Net Profit</div>
+                    <div class="kpi-subtitle">10.0% margin</div>
+                </div>
+            </div>
+            <div class="kpi-card kpi-purple">
+                <div class="kpi-icon">👥</div>
+                <div class="kpi-content">
+                    <div class="kpi-value">32</div>
+                    <div class="kpi-label">Total Employees</div>
+                    <div class="kpi-subtitle">19 DP | 9 Cook | 3 Pack | 1 Mgr</div>
+                </div>
+            </div>
+            <div class="kpi-card kpi-orange">
+                <div class="kpi-icon">🛍️</div>
+                <div class="kpi-content">
+                    <div class="kpi-value">41</div>
+                    <div class="kpi-label">Delivery Bags</div>
+                    <div class="kpi-subtitle">38 active + 3 spares</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Charts -->
+        <section class="main-charts">
+            <div class="chart-container">
+                <h3 class="chart-title">Hourly Order Trend - Monday</h3>
+                <canvas id="hourlyOrderChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 class="chart-title">Daily Sales &amp; Offers</h3>
+                <canvas id="dailySalesChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Bottom Charts -->
+        <section class="bottom-charts">
+            <div class="chart-container">
+                <h3 class="chart-title">Weekly Cost Structure</h3>
+                <canvas id="costBreakdownChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 class="chart-title">Employee Breakdown</h3>
+                <canvas id="employeeChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3 class="chart-title">Weekly P&amp;L Summary</h3>
+                <div class="pnl-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Amount</th>
+                                <th>%</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="positive">
+                                <td>Revenue</td>
+                                <td>₹841,812</td>
+                                <td>100.0%</td>
+                            </tr>
+                            <tr class="negative">
+                                <td>COGS</td>
+                                <td>₹367,484</td>
+                                <td>43.7%</td>
+                            </tr>
+                            <tr class="positive">
+                                <td><strong>Gross Profit</strong></td>
+                                <td><strong>₹474,328</strong></td>
+                                <td><strong>56.3%</strong></td>
+                            </tr>
+                            <tr class="negative">
+                                <td>Operating Expenses</td>
+                                <td>₹352,143</td>
+                                <td>41.8%</td>
+                            </tr>
+                            <tr class="positive">
+                                <td><strong>EBITDA</strong></td>
+                                <td><strong>₹122,185</strong></td>
+                                <td><strong>14.5%</strong></td>
+                            </tr>
+                            <tr class="profit">
+                                <td><strong>Net Profit</strong></td>
+                                <td><strong>₹83,780</strong></td>
+                                <td><strong>10.0%</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page 2 - Operations Insights -->
+    <div class="page-content" id="page2">
+        <!-- Shift Requirements -->
+        <section class="shifts-section">
+            <div class="shift-card">
+                <h3>Shift A (11:00-21:00)</h3>
+                <div class="shift-gauge">
+                    <div class="gauge-value">16</div>
+                    <div class="gauge-label">Partners Required</div>
+                </div>
+            </div>
+            <div class="shift-card">
+                <h3>Shift B (14:00-00:00)</h3>
+                <div class="shift-gauge">
+                    <div class="gauge-value">19</div>
+                    <div class="gauge-label">Partners Required</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Partner Demand Chart -->
+        <section class="single-chart">
+            <div class="chart-container">
+                <h3 class="chart-title">Delivery Partner Demand Pattern</h3>
+                <canvas id="demandPatternChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Offer Performance -->
+        <section class="single-chart">
+            <div class="chart-container">
+                <h3 class="chart-title">Promotional Offer Performance</h3>
+                <canvas id="offerPerformanceChart"></canvas>
+            </div>
+        </section>
+    </div>
+
+    <!-- Page 3 - Financial Deep Dive -->
+    <div class="page-content" id="page3">
+        <!-- Financial Metrics Grid -->
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-number">Q1</div>
+                <div class="metric-content">
+                    <div class="metric-label">Delivery Partners</div>
+                    <div class="metric-value">19 Partners</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-number">Q2a</div>
+                <div class="metric-content">
+                    <div class="metric-label">Shift A</div>
+                    <div class="metric-value">16 partners</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-number">Q2b</div>
+                <div class="metric-content">
+                    <div class="metric-label">Shift B</div>
+                    <div class="metric-value">19 partners</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-number">Q3</div>
+                <div class="metric-content">
+                    <div class="metric-label">Delivery Bags</div>
+                    <div class="metric-value">41 Bags</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-number">Q4</div>
+                <div class="metric-content">
+                    <div class="metric-label">Total Employees</div>
+                    <div class="metric-value">32 Employees</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-number">Q5</div>
+                <div class="metric-content">
+                    <div class="metric-label">Employee Cost</div>
+                    <div class="metric-value">₹140,762/week</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-number">Q6</div>
+                <div class="metric-content">
+                    <div class="metric-label">Weekly Sales</div>
+                    <div class="metric-value">₹841,812</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-number">Q7</div>
+                <div class="metric-content">
+                    <div class="metric-label">Total Orders</div>
+                    <div class="metric-value">3,699 orders + 1,242 freebies</div>
+                </div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-number">Q8</div>
+                <div class="metric-content">
+                    <div class="metric-label">Net Profit</div>
+                    <div class="metric-value">₹83,780 (10.0%)</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sales vs Profit Trend -->
+        <section class="single-chart">
+            <div class="chart-container">
+                <h3 class="chart-title">Sales &amp; Profit Analysis</h3>
+                <canvas id="salesProfitChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Freebies Info -->
+        <section class="freebies-section">
+            <div class="freebie-card">
+                <div class="freebie-icon">🥤</div>
+                <div class="freebie-content">
+                    <div class="freebie-count">593</div>
+                    <div class="freebie-label">Cold Drinks</div>
+                    <div class="freebie-cost">Cost: ₹11,860</div>
+                </div>
+            </div>
+            <div class="freebie-card">
+                <div class="freebie-icon">🍞</div>
+                <div class="freebie-content">
+                    <div class="freebie-count">649</div>
+                    <div class="freebie-label">Garlic Breads</div>
+                    <div class="freebie-cost">Cost: ₹22,715</div>
+                </div>
+            </div>
+            <div class="freebie-card total">
+                <div class="freebie-icon">🎁</div>
+                <div class="freebie-content">
+                    <div class="freebie-count">1,242</div>
+                    <div class="freebie-label">Total Freebies</div>
+                    <div class="freebie-cost">Total Cost: ₹34,575</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <div class="footer-content">
+            <div>Prepared by: ra_hulkum_ar</div>
+            <div>Last Updated: Nov 16, 2025</div>
+
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
