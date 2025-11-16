@@ -41,11 +41,7 @@ This project is a lightweight, responsive web-based dashboard interface designed
 
 ## 🌐 Live Preview (Optional)
 
-If you're deploying this on GitHub Pages, you can add the link here:
-
-```
-https://yourusername.github.io/your-repo-name/
-```
+https://ra-hulkum-ar.github.io/cloudkitchen-dashboard-mCaffeine-Assignment-/
 
 ## 📄 License
 
